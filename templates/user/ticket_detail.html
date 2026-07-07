@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}车次详情 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>{{ train.train_no }} 车次详情</h1>
+<div class="detail-grid">
+    <div>出发站：{{ train.start_station.name }}</div>
+    <div>到达站：{{ train.end_station.name }}</div>
+    <div>出发时间：{{ train.depart_time.strftime('%H:%M') }}</div>
+    <div>到达时间：{{ train.arrive_time.strftime('%H:%M') }}</div>
+    <div>历时：{{ train.duration }}</div>
+    <div>座位：{{ inventory.seat_type.name }}</div>
+    <div>票价：￥{{ inventory.price }}</div>
+    <div>余票：{{ inventory.remaining_count }}</div>
+</div>
+<h2 class="mt-4">经停站</h2>
+<table class="table">
+    <thead><tr><th>序号</th><th>车站</th><th>到达</th><th>发车</th><th>停留</th></tr></thead>
+    <tbody>
+    {% for stop in stops %}
+    <tr>
+        <td>{{ stop.sequence_no }}</td>
+        <td>{{ stop.station.name }}</td>
+        <td>{{ stop.arrive_time.strftime('%H:%M') if stop.arrive_time else '-' }}</td>
+        <td>{{ stop.depart_time.strftime('%H:%M') if stop.depart_time else '-' }}</td>
+        <td>{{ stop.stop_minutes }} 分钟</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<a class="btn btn-primary" href="{{ user_url_for('user.order_create', inventory_id=inventory.id) }}">购买</a>
+<a class="btn btn-secondary" href="{{ user_url_for('user.tickets') }}">返回</a>
+{% endblock %}

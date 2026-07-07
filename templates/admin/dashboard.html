@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}后台首页 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>管理员后台</h1>
+<div class="stat-grid">
+    <div class="stat-card"><span>用户数</span><strong>{{ stats.user_count }}</strong></div>
+    <div class="stat-card"><span>车次数</span><strong>{{ stats.train_count }}</strong></div>
+    <div class="stat-card"><span>订单数</span><strong>{{ stats.order_count }}</strong></div>
+    <div class="stat-card"><span>销售额</span><strong>￥{{ stats.sales_amount }}</strong></div>
+</div>
+<div class="quick-grid mt-4">
+    <a class="quick-card" href="{{ url_for('admin.stations') }}">车站管理</a>
+    <a class="quick-card" href="{{ url_for('admin.trains') }}">车次管理</a>
+    <a class="quick-card" href="{{ url_for('admin.stops') }}">经停站管理</a>
+    <a class="quick-card" href="{{ url_for('admin.inventory') }}">库存管理</a>
+    <a class="quick-card" href="{{ url_for('admin.orders') }}">订单管理</a>
+    <a class="quick-card" href="{{ url_for('admin.stats') }}">售票统计</a>
+</div>
+{% endblock %}

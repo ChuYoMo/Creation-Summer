@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}注册 - 铁路售票系统{% endblock %}
+{% block content %}
+<div class="auth-panel">
+    <h1>用户注册</h1>
+    <form method="post" class="mt-3">
+        <label class="form-label">用户名</label>
+        <input name="username" class="form-control" required>
+        <label class="form-label mt-3">密码</label>
+        <input name="password" type="password" class="form-control" required>
+        <label class="form-label mt-3">真实姓名</label>
+        <input name="real_name" class="form-control" required>
+        <label class="form-label mt-3">手机号</label>
+        <input name="phone" class="form-control" required>
+        <label class="form-label mt-3">身份证号</label>
+        <input name="id_card" class="form-control">
+        <button class="btn btn-primary w-100 mt-4">注册</button>
+    </form>
+</div>
+{% endblock %}

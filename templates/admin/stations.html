@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}车站管理 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>车站管理</h1>
+<form method="post" class="row g-3 form-panel">
+    <input type="hidden" name="id" id="station-id">
+    <div class="col-md-4"><label class="form-label">车站名称</label><input name="name" id="station-name" class="form-control" required></div>
+    <div class="col-md-4"><label class="form-label">城市</label><input name="city" id="station-city" class="form-control" required></div>
+    <div class="col-md-2"><label class="form-label">状态</label><select name="status" id="station-status" class="form-select"><option value="enabled">启用</option><option value="disabled">停用</option></select></div>
+    <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100">保存</button></div>
+</form>
+<table class="table table-hover align-middle mt-4">
+    <thead><tr><th>ID</th><th>车站</th><th>城市</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for station in stations %}
+    <tr>
+        <td>{{ station.id }}</td><td>{{ station.name }}</td><td>{{ station.city }}</td><td>{{ station.status }}</td>
+        <td>
+            <button class="btn btn-sm btn-outline-primary js-fill" data-target="station" data-id="{{ station.id }}" data-name="{{ station.name }}" data-city="{{ station.city }}" data-status="{{ station.status }}">修改</button>
+            <form method="post" action="{{ url_for('admin.station_delete', station_id=station.id) }}" class="d-inline"><button class="btn btn-sm btn-outline-danger" data-confirm="确认删除？">删除</button></form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

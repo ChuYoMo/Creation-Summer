@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}座位类型管理 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>座位类型管理</h1>
+<form method="post" class="row g-3 form-panel">
+    <input type="hidden" name="id" id="seat-id">
+    <div class="col-md-4"><label class="form-label">名称</label><input name="name" id="seat-name" class="form-control" required></div>
+    <div class="col-md-6"><label class="form-label">说明</label><input name="description" id="seat-description" class="form-control"></div>
+    <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100">保存</button></div>
+</form>
+<table class="table mt-4">
+    <thead><tr><th>ID</th><th>名称</th><th>说明</th><th>操作</th></tr></thead>
+    <tbody>{% for seat in seats %}<tr><td>{{ seat.id }}</td><td>{{ seat.name }}</td><td>{{ seat.description }}</td><td><button class="btn btn-sm btn-outline-primary js-fill" data-target="seat" data-id="{{ seat.id }}" data-name="{{ seat.name }}" data-description="{{ seat.description }}">修改</button></td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

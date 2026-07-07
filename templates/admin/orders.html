@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}订单管理 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>订单管理</h1>
+<form class="row g-3 filter-panel">
+    <div class="col-md-3"><select name="status" class="form-select"><option value="">全部状态</option>{% for s in ['已支付','待支付','已取消','已退票','已过期'] %}<option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">筛选</button></div>
+</form>
+<table class="table table-hover align-middle mt-4">
+    <thead><tr><th>订单号</th><th>用户</th><th>乘车人</th><th>车次</th><th>行程</th><th>金额</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for o in orders %}
+    <tr>
+        <td>{{ o.order_no }}</td><td>{{ o.user.username }}</td><td>{{ o.passenger.name }}</td><td>{{ o.train.train_no }}</td><td>{{ o.from_station.name }} → {{ o.to_station.name }}</td><td>￥{{ o.price }}</td><td>{{ o.status }}</td>
+        <td>{% if o.status == '已支付' %}<form method="post" action="{{ url_for('admin.order_refund', order_id=o.id) }}"><button class="btn btn-sm btn-warning" data-confirm="确认退票？">退票</button></form>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

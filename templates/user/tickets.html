@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}车票查询 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>车票查询</h1>
+<form class="row g-3 filter-panel">
+    <input type="hidden" name="user_session" value="{{ user_session_args().get('user_session', '') }}">
+    <div class="col-md-3">
+        <label class="form-label">出发站</label>
+        <select name="from_station_id" class="form-select">
+            <option value="">全部</option>
+            {% for station in stations %}
+            <option value="{{ station.id }}" {% if query.get('from_station_id') == station.id|string %}selected{% endif %}>{{ station.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">到达站</label>
+        <select name="to_station_id" class="form-select">
+            <option value="">全部</option>
+            {% for station in stations %}
+            <option value="{{ station.id }}" {% if query.get('to_station_id') == station.id|string %}selected{% endif %}>{{ station.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">出发日期</label>
+        <input type="date" name="travel_date" class="form-control" value="{{ travel_date }}">
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button class="btn btn-primary w-100">查询</button>
+    </div>
+</form>
+<div class="table-responsive mt-4">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>车次</th><th>出发</th><th>到达</th><th>时间</th><th>座位</th><th>票价</th><th>余票</th><th>操作</th></tr></thead>
+        <tbody>
+        {% for inventory, train in rows %}
+        <tr>
+            <td>{{ train.train_no }}</td>
+            <td>{{ train.start_station.name }}</td>
+            <td>{{ train.end_station.name }}</td>
+            <td>{{ train.depart_time.strftime('%H:%M') }} - {{ train.arrive_time.strftime('%H:%M') }}</td>
+            <td>{{ inventory.seat_type.name }}</td>
+            <td>￥{{ inventory.price }}</td>
+            <td>{{ inventory.remaining_count }}</td>
+            <td>
+                <a class="btn btn-sm btn-outline-primary" href="{{ user_url_for('user.ticket_detail', inventory_id=inventory.id) }}">详情</a>
+                <a class="btn btn-sm btn-primary {% if inventory.remaining_count <= 0 %}disabled{% endif %}" href="{{ user_url_for('user.order_create', inventory_id=inventory.id) }}">购买</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="text-center text-muted">暂无符合条件的车票</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}订单确认 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>订单确认</h1>
+<div class="summary-panel">
+    <strong>{{ inventory.train.train_no }}</strong>
+    {{ inventory.train.start_station.name }} → {{ inventory.train.end_station.name }}
+    {{ inventory.travel_date }} {{ inventory.seat_type.name }} ￥{{ inventory.price }}
+</div>
+<form method="post" action="{{ user_url_for('user.order_create', inventory_id=inventory.id) }}" class="form-panel">
+    <label class="form-label">乘车人姓名</label>
+    <input name="passenger_name" class="form-control" value="{{ passenger.name if passenger else '' }}" required>
+    <label class="form-label mt-3">身份证号</label>
+    <input name="id_card" class="form-control" value="{{ passenger.id_card if passenger else '' }}" required>
+    <label class="form-label mt-3">手机号</label>
+    <input name="phone" class="form-control" value="{{ passenger.phone if passenger else '' }}" required>
+    <button class="btn btn-primary mt-4">确认购票</button>
+    <a class="btn btn-secondary mt-4" href="{{ user_url_for('user.tickets') }}">返回</a>
+</form>
+{% endblock %}

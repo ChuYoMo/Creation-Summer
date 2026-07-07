@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}用户首页 - 铁路售票系统{% endblock %}
+{% block content %}
+<section class="page-head">
+    <h1>欢迎，{{ user.real_name }}</h1>
+    <p>可查询车次余票、在线购票并管理个人订单。</p>
+</section>
+<div class="quick-grid">
+    <a class="quick-card" href="{{ user_url_for('user.tickets') }}">车票查询</a>
+    <a class="quick-card" href="{{ user_url_for('user.orders') }}">我的订单</a>
+    <a class="quick-card" href="{{ user_url_for('user.profile') }}">个人信息</a>
+</div>
+{% endblock %}

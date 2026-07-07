@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}经停站管理 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>经停站管理</h1>
+<form method="post" class="row g-3 form-panel">
+    <input type="hidden" name="id" id="stop-id">
+    <div class="col-md-2"><label class="form-label">车次</label><select name="train_id" id="stop-train_id" class="form-select">{% for t in trains %}<option value="{{ t.id }}">{{ t.train_no }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">车站</label><select name="station_id" id="stop-station_id" class="form-select">{% for s in stations %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">序号</label><input type="number" name="sequence_no" id="stop-sequence_no" class="form-control" required></div>
+    <div class="col-md-2"><label class="form-label">到达</label><input type="time" name="arrive_time" id="stop-arrive_time" class="form-control"></div>
+    <div class="col-md-2"><label class="form-label">发车</label><input type="time" name="depart_time" id="stop-depart_time" class="form-control"></div>
+    <div class="col-md-1"><label class="form-label">停留</label><input type="number" name="stop_minutes" id="stop-stop_minutes" class="form-control" value="0"></div>
+    <div class="col-md-1 d-flex align-items-end"><button class="btn btn-primary w-100">保存</button></div>
+</form>
+<table class="table table-hover align-middle mt-4">
+    <thead><tr><th>车次</th><th>序号</th><th>车站</th><th>到达</th><th>发车</th><th>停留</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for s in stops %}
+    <tr>
+        <td>{{ s.train.train_no }}</td><td>{{ s.sequence_no }}</td><td>{{ s.station.name }}</td><td>{{ s.arrive_time.strftime('%H:%M') if s.arrive_time else '-' }}</td><td>{{ s.depart_time.strftime('%H:%M') if s.depart_time else '-' }}</td><td>{{ s.stop_minutes }}</td>
+        <td>
+            <button class="btn btn-sm btn-outline-primary js-fill" data-target="stop" data-id="{{ s.id }}" data-train_id="{{ s.train_id }}" data-station_id="{{ s.station_id }}" data-sequence_no="{{ s.sequence_no }}" data-arrive_time="{{ s.arrive_time.strftime('%H:%M') if s.arrive_time else '' }}" data-depart_time="{{ s.depart_time.strftime('%H:%M') if s.depart_time else '' }}" data-stop_minutes="{{ s.stop_minutes }}">修改</button>
+            <form method="post" action="{{ url_for('admin.stop_delete', stop_id=s.id) }}" class="d-inline"><button class="btn btn-sm btn-outline-danger" data-confirm="确认删除？">删除</button></form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

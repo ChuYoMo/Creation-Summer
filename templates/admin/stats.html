@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}售票统计 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>售票统计</h1>
+<div class="stat-grid">
+    <div class="stat-card"><span>订单总数</span><strong>{{ stats.order_count }}</strong></div>
+    <div class="stat-card"><span>销售总额</span><strong>￥{{ stats.sales_amount }}</strong></div>
+</div>
+<table class="table mt-4">
+    <thead><tr><th>车次</th><th>售票数量</th><th>销售金额</th></tr></thead>
+    <tbody>{% for train_no, count, amount in rows %}<tr><td>{{ train_no }}</td><td>{{ count }}</td><td>￥{{ amount }}</td></tr>{% else %}<tr><td colspan="3" class="text-center text-muted">暂无统计数据</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

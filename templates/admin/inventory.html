@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}库存管理 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>库存管理</h1>
+<form method="post" class="row g-3 form-panel">
+    <input type="hidden" name="id" id="inventory-id">
+    <div class="col-md-2"><label class="form-label">车次</label><select name="train_id" id="inventory-train_id" class="form-select">{% for t in trains %}<option value="{{ t.id }}">{{ t.train_no }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">座位</label><select name="seat_type_id" id="inventory-seat_type_id" class="form-select">{% for s in seats %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">日期</label><input type="date" name="travel_date" id="inventory-travel_date" class="form-control" required></div>
+    <div class="col-md-2"><label class="form-label">票价</label><input type="number" step="0.01" name="price" id="inventory-price" class="form-control" required></div>
+    <div class="col-md-2"><label class="form-label">总票数</label><input type="number" name="total_count" id="inventory-total_count" class="form-control" required></div>
+    <div class="col-md-1"><label class="form-label">余票</label><input type="number" name="remaining_count" id="inventory-remaining_count" class="form-control" required></div>
+    <div class="col-md-1 d-flex align-items-end"><button class="btn btn-primary w-100">保存</button></div>
+</form>
+<table class="table table-hover align-middle mt-4">
+    <thead><tr><th>车次</th><th>日期</th><th>座位</th><th>票价</th><th>总票数</th><th>余票</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for item in inventory %}
+    <tr>
+        <td>{{ item.train.train_no }}</td><td>{{ item.travel_date }}</td><td>{{ item.seat_type.name }}</td><td>￥{{ item.price }}</td><td>{{ item.total_count }}</td><td>{{ item.remaining_count }}</td>
+        <td><button class="btn btn-sm btn-outline-primary js-fill" data-target="inventory" data-id="{{ item.id }}" data-train_id="{{ item.train_id }}" data-seat_type_id="{{ item.seat_type_id }}" data-travel_date="{{ item.travel_date }}" data-price="{{ item.price }}" data-total_count="{{ item.total_count }}" data-remaining_count="{{ item.remaining_count }}">修改</button></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

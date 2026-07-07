@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}车次管理 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>车次管理</h1>
+<form method="post" class="row g-3 form-panel">
+    <input type="hidden" name="id" id="train-id">
+    <div class="col-md-2"><label class="form-label">车次号</label><input name="train_no" id="train-train_no" class="form-control" required></div>
+    <div class="col-md-2"><label class="form-label">类型</label><input name="train_type" id="train-train_type" class="form-control" value="高铁" required></div>
+    <div class="col-md-2"><label class="form-label">出发站</label><select name="start_station_id" id="train-start_station_id" class="form-select">{% for s in stations %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">到达站</label><select name="end_station_id" id="train-end_station_id" class="form-select">{% for s in stations %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">发车</label><input type="time" name="depart_time" id="train-depart_time" class="form-control" required></div>
+    <div class="col-md-2"><label class="form-label">到达</label><input type="time" name="arrive_time" id="train-arrive_time" class="form-control" required></div>
+    <div class="col-md-3"><label class="form-label">历时</label><input name="duration" id="train-duration" class="form-control" required></div>
+    <div class="col-md-3"><label class="form-label">状态</label><select name="status" id="train-status" class="form-select"><option value="enabled">启用</option><option value="disabled">停用</option></select></div>
+    <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100">保存</button></div>
+</form>
+<table class="table table-hover align-middle mt-4">
+    <thead><tr><th>车次</th><th>类型</th><th>线路</th><th>时间</th><th>历时</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for t in trains %}
+    <tr>
+        <td>{{ t.train_no }}</td><td>{{ t.train_type }}</td><td>{{ t.start_station.name }} → {{ t.end_station.name }}</td><td>{{ t.depart_time.strftime('%H:%M') }} - {{ t.arrive_time.strftime('%H:%M') }}</td><td>{{ t.duration }}</td><td>{{ t.status }}</td>
+        <td>
+            <button class="btn btn-sm btn-outline-primary js-fill" data-target="train" data-id="{{ t.id }}" data-train_no="{{ t.train_no }}" data-train_type="{{ t.train_type }}" data-start_station_id="{{ t.start_station_id }}" data-end_station_id="{{ t.end_station_id }}" data-depart_time="{{ t.depart_time.strftime('%H:%M') }}" data-arrive_time="{{ t.arrive_time.strftime('%H:%M') }}" data-duration="{{ t.duration }}" data-status="{{ t.status }}">修改</button>
+            <form method="post" action="{{ url_for('admin.train_delete', train_id=t.id) }}" class="d-inline"><button class="btn btn-sm btn-outline-danger" data-confirm="确认删除？">删除</button></form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

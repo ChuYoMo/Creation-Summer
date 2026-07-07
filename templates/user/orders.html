@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}我的订单 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>我的订单</h1>
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>订单号</th><th>乘车人</th><th>车次</th><th>行程</th><th>日期</th><th>座位</th><th>金额</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.order_no }}</td>
+            <td>{{ order.passenger.name }}</td>
+            <td>{{ order.train.train_no }}</td>
+            <td>{{ order.from_station.name }} → {{ order.to_station.name }}</td>
+            <td>{{ order.travel_date }}</td>
+            <td>{{ order.seat_type.name }}</td>
+            <td>￥{{ order.price }}</td>
+            <td><span class="badge text-bg-info">{{ order.status }}</span></td>
+            <td>
+                <a class="btn btn-sm btn-outline-primary" href="{{ user_url_for('user.order_detail', order_id=order.id) }}">详情</a>
+                {% if order.status == '已支付' %}
+                <form method="post" action="{{ user_url_for('user.order_refund', order_id=order.id) }}" class="d-inline">
+                    <button class="btn btn-sm btn-warning" data-confirm="确认退票？">退票</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center text-muted">暂无订单</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

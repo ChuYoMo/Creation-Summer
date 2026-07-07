@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}订单详情 - 铁路售票系统{% endblock %}
+{% block content %}
+<h1>订单详情</h1>
+
+<div class="detail-grid">
+    <div>订单号：{{ order.order_no }}</div>
+    <div>订单状态：{{ order.status }}</div>
+    <div>下单时间：{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+    <div>乘车日期：{{ order.travel_date }}</div>
+    <div>乘车人：{{ order.passenger.name }}</div>
+    <div>身份证号：{{ order.passenger.id_card }}</div>
+    <div>手机号：{{ order.passenger.phone }}</div>
+    <div>车次：{{ order.train.train_no }}（{{ order.train.train_type }}）</div>
+    <div>行程：{{ order.from_station.name }} → {{ order.to_station.name }}</div>
+    <div>发到时间：{{ order.train.depart_time.strftime('%H:%M') }} - {{ order.train.arrive_time.strftime('%H:%M') }}</div>
+    <div>历时：{{ order.train.duration }}</div>
+    <div>座位：{{ order.seat_type.name }}</div>
+    <div>票价：￥{{ order.price }}</div>
+</div>
+
+<h2 class="mt-4">经停站</h2>
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>序号</th><th>车站</th><th>到达</th><th>发车</th><th>停留</th></tr></thead>
+        <tbody>
+        {% for stop in stops %}
+        <tr>
+            <td>{{ stop.sequence_no }}</td>
+            <td>{{ stop.station.name }}</td>
+            <td>{{ stop.arrive_time.strftime('%H:%M') if stop.arrive_time else '-' }}</td>
+            <td>{{ stop.depart_time.strftime('%H:%M') if stop.depart_time else '-' }}</td>
+            <td>{{ stop.stop_minutes }} 分钟</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted">暂无经停站信息</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="mt-4">
+    <a class="btn btn-secondary" href="{{ user_url_for('user.orders') }}">返回订单</a>
+    {% if order.status == '已支付' %}
+    <form method="post" action="{{ user_url_for('user.order_refund', order_id=order.id) }}" class="d-inline">
+        <button class="btn btn-warning" data-confirm="确认退票？">退票</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}
